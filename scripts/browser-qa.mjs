@@ -192,7 +192,7 @@ try {
         const r = el.getBoundingClientRect();
         if (r.width > 0 && (r.right > de.clientWidth + 1.5 || r.left < -1.5)) {
           const cs = getComputedStyle(el);
-          if (cs.position !== 'fixed' && cs.position !== 'absolute' && cs.overflow !== 'hidden' && !clippedByAncestor(el) && !el.closest('.ticker, .hero-bg, .hero-pixels, .cta-glow')) {
+          if (cs.position !== 'fixed' && cs.position !== 'absolute' && cs.overflow !== 'hidden' && !clippedByAncestor(el)) {
             overflow.push(el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\\s+/).slice(0,2).join('.') : '') + ' [' + Math.round(r.left) + '→' + Math.round(r.right) + ']');
           }
         }
@@ -213,7 +213,9 @@ try {
         navToggleVisible: (() => { const t = document.querySelector('.nav-toggle'); return t ? getComputedStyle(t).display !== 'none' : false; })(),
         navVisible: (() => { const n = document.querySelector('.nav'); if (!n) return false; const r = n.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(n).visibility !== 'hidden'; })(),
         revealHidden: [...document.querySelectorAll('.reveal')].filter((el) => parseFloat(getComputedStyle(el).opacity) < 0.5).length,
-        cards: document.querySelectorAll('.bento-card').length,
+        serverCard: !!document.querySelector('.server-card'),
+        addressPlate: !!document.querySelector('.address-plate'),
+        h2s: document.querySelectorAll('h2').length,
       };
     })()`);
 
@@ -221,7 +223,8 @@ try {
     else ok(`no horizontal overflow`);
     if (metrics.overflow.length) fail(`${vp.name}: elements outside the viewport → ${metrics.overflow.join(" | ")}`);
     if (metrics.h1Size < 30) fail(`${vp.name}: h1 renders at ${metrics.h1Size}px`);
-    if (metrics.cards !== 6) fail(`${vp.name}: expected 6 bento cards, found ${metrics.cards}`);
+    if (!metrics.serverCard || !metrics.addressPlate) fail(`${vp.name}: hero is missing the server card or address plate`);
+    if (metrics.h2s < 6) fail(`${vp.name}: expected at least 6 h2 headings, found ${metrics.h2s}`);
     if (metrics.docHeight < 3000) fail(`${vp.name}: page is only ${metrics.docHeight}px tall — content may be missing`);
     if (vp.width >= 1024 && metrics.revealHidden > 0) fail(`${vp.name}: ${metrics.revealHidden} reveal elements never became visible`);
     if (vp.width <= 760 && !metrics.navToggleVisible) fail(`${vp.name}: nav toggle is not shown`);
@@ -233,7 +236,7 @@ try {
       else ok(`h1 uses Sora`);
       if (!/Instrument/i.test(metrics.bodyFont)) fail(`body font is ${metrics.bodyFont}`);
       else ok(`body uses Instrument Sans`);
-      if (metrics.bg !== "rgb(7, 6, 12)") fail(`body background is ${metrics.bg}`);
+      if (metrics.bg !== "rgb(10, 8, 16)") fail(`body background is ${metrics.bg}`);
     }
 
     // full-page shot for the two anchor sizes, viewport shot otherwise
@@ -261,7 +264,7 @@ try {
   await sleep(1400);
 
   // copy IP → toast + clipboard
-  await evaluate(`document.querySelector('.hero-actions [data-copy]').click()`);
+  await evaluate(`document.querySelector('.address-plate [data-copy]').click()`);
   await sleep(400);
   const toast = await evaluate(`(() => { const t = document.querySelector('[data-toast]'); return { text: t.textContent.trim(), visible: t.classList.contains('is-visible') }; })()`);
   if (!toast.visible) fail("copy button did not show the toast");
@@ -311,27 +314,49 @@ try {
   else ok(`${faq.count} FAQ items, answers expand`);
 
   // live status
+  await sleep(600);
   const status = await evaluate(`(() => {
-    const card = document.querySelector('[data-server-card]');
+    const card = document.querySelector('[data-status]');
     const pill = document.querySelector('[data-status-pill]');
     return {
       card: card?.dataset.state,
       pill: pill?.dataset.state,
-      text: document.querySelector('[data-status-text]')?.textContent.trim(),
-      players: document.querySelector('[data-live-players]')?.textContent.trim(),
-      version: document.querySelector('[data-live-version]')?.textContent.trim(),
-      note: document.querySelector('[data-live-note]')?.textContent.trim(),
+      text: document.querySelector('[data-status-state]')?.textContent.trim(),
+      pillText: document.querySelector('[data-status-pill-text]')?.textContent.trim(),
+      players: document.querySelector('[data-status-players]')?.textContent.trim(),
+      version: document.querySelector('[data-status-version]')?.textContent.trim(),
     };
   })()`);
   if (["online", "offline", "error"].includes(status.card)) ok(`status resolved to "${status.card}" (${status.text}, ${status.players} players)`);
   else fail(`status never resolved: ${JSON.stringify(status)}`);
+  if (status.pill !== status.card) fail(`status pill (${status.pill}) and card (${status.card}) disagree`);
+  else ok(`header pill matches the card`);
 
-  // refresh button
-  await evaluate(`document.querySelector('[data-refresh]').click()`);
-  await sleep(600);
-  const refreshed = await evaluate(`document.querySelector('[data-server-card]').dataset.state`);
-  if (!["online", "offline", "loading", "error"].includes(refreshed)) fail("refresh left the card in an unknown state");
-  else ok(`refresh works (state: ${refreshed})`);
+  // edition switch drives the address plate and copy button
+  const edition = await evaluate(`(() => {
+    const bedrock = document.querySelector('[data-edition="bedrock"]');
+    const java = document.querySelector('[data-edition="java"]');
+    bedrock.click();
+    const afterBedrock = {
+      addr: document.querySelector('[data-address]').textContent.trim(),
+      copy: document.querySelector('.address-plate [data-copy]').getAttribute('data-copy'),
+      note: document.querySelector('[data-address-note]').textContent.trim(),
+      pressed: bedrock.getAttribute('aria-pressed'),
+    };
+    java.click();
+    const afterJava = {
+      addr: document.querySelector('[data-address]').textContent.trim(),
+      copy: document.querySelector('.address-plate [data-copy]').getAttribute('data-copy'),
+      pressed: java.getAttribute('aria-pressed'),
+    };
+    return { afterBedrock, afterJava };
+  })()`);
+  if (edition.afterBedrock.addr !== "vunilowsmp.net:25565" || edition.afterBedrock.copy !== "vunilowsmp.net:25565" || edition.afterBedrock.pressed !== "true") {
+    fail(`bedrock switch did not update the address plate: ${JSON.stringify(edition.afterBedrock)}`);
+  } else ok(`edition switch sets Bedrock address (${edition.afterBedrock.addr})`);
+  if (edition.afterJava.addr !== "vunilowsmp.net" || edition.afterJava.copy !== "vunilowsmp.net" || edition.afterJava.pressed !== "true") {
+    fail(`java switch did not restore the address plate: ${JSON.stringify(edition.afterJava)}`);
+  } else ok(`edition switch restores Java address`);
 
   // mobile nav
   await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
@@ -398,11 +423,26 @@ try {
   await sleep(900);
   const reduced = await evaluate(`(() => {
     const hidden = [...document.querySelectorAll('.reveal')].filter(el => parseFloat(getComputedStyle(el).opacity) < 0.9).length;
-    const ticker = document.querySelector('.ticker-track');
-    return { hidden, tickerAnim: ticker ? getComputedStyle(ticker).animationName : null };
+    return { hidden };
   })()`);
   if (reduced.hidden > 0) fail(`${reduced.hidden} reveal elements stay hidden under reduced motion`);
   else ok(`reduced motion shows all content`);
+
+  /* ------------------------------------------------------------ JS disabled */
+  await send("Emulation.setScriptExecutionDisabled", { value: true });
+  await send("Page.navigate", { url: `${origin}/index.html` });
+  await sleep(900);
+  const nojs = await evaluate(`(() => {
+    const hidden = [...document.querySelectorAll('.reveal')].filter(el => parseFloat(getComputedStyle(el).opacity) < 0.9).length;
+    const addr = document.querySelector('[data-address]')?.textContent.trim();
+    const rules = document.querySelectorAll('#panel-server .rule').length;
+    return { hidden, addr, rules };
+  })()`);
+  await send("Emulation.setScriptExecutionDisabled", { value: false });
+  if (nojs.hidden > 0) fail(`no-JS: ${nojs.hidden} reveal elements are hidden`);
+  else ok(`no-JS: all content visible`);
+  if (nojs.addr !== "vunilowsmp.net" || nojs.rules !== 20) fail(`no-JS: address/rules missing (${JSON.stringify(nojs)})`);
+  else ok(`no-JS: address and 20 server rules readable`);
 } catch (err) {
   fail(`harness error: ${err.message}`);
 } finally {

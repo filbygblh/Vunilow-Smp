@@ -102,7 +102,17 @@ for (const ref of refs) {
     if (/^(?:\/|\.\.\/)/.test(ref)) fail(`root-absolute path breaks file:// and Pages: ${ref}`);
     continue;
   }
-  if (!existsSync(path.join(root, ref))) fail(`referenced file does not exist: ${ref}`);
+  const [filePart, fragment] = ref.split("#");
+  const file = filePart.split("?")[0];
+  const target = path.join(root, file);
+  if (!existsSync(target)) {
+    fail(`referenced file does not exist: ${ref}`);
+    continue;
+  }
+  if (fragment && /\.html?$/i.test(file)) {
+    const targetIds = [...readFileSync(target, "utf8").matchAll(/\sid=["']([^"']+)["']/g)].map((m) => m[1]);
+    if (!targetIds.includes(fragment)) fail(`cross-page link with no target: ${ref}`);
+  }
 }
 
 /* ---------------------------------------------------------------- scripts */
@@ -134,6 +144,37 @@ if (!/aria-live=/.test(html)) fail("no aria-live region — status/toast updates
 if (!/role=["']tablist["']/.test(html)) fail("rules tabs need role=tablist");
 if (!/role=["']tabpanel["']/.test(html)) fail("rules tabs need role=tabpanel");
 if ((html.match(/<details\b/g) ?? []).length < 4) fail("FAQ should use <details> elements");
+
+/* ------------------------------------------------------------ de-slop gate */
+// The v1 page failed review as machine-made. These guards keep the tells out.
+const allCss = ["css/theme.css", "css/sections.css"].filter((f) => existsSync(path.join(root, f))).map(read).join("\n");
+const bannedClasses = /\b(gradient-text|eyebrow|eyebrow-dot|eyebrow-sep|ticker|ticker-track|marquee|bento|bento-card|orb|orb-layer|blob|hero-bg|hero-pixels|cta-glow)\b/;
+if (bannedClasses.test(html)) fail(`de-slop: index.html still uses a banned v1 class (${(html.match(bannedClasses) ?? [""])[0]})`);
+if (/\.(gradient-text|eyebrow|ticker|ticker-track|marquee|bento|bento-card|hero-bg|hero-pixels|cta-glow|orb-layer)\b/.test(allCss)) {
+  fail(`de-slop: CSS still defines a banned v1 class (${(allCss.match(/\.(gradient-text|eyebrow|ticker|ticker-track|marquee|bento|bento-card|hero-bg|hero-pixels|cta-glow|orb-layer)\b/) ?? [""])[0]})`);
+}
+// Em dashes are a known LLM tell. A lone `—` placeholder inside an element
+// (the unknown player count before the status call returns) is not prose.
+const prose = html.replace(/<!--[\s\S]*?-->/g, "").replace(/>—</g, "><");
+if (prose.includes("—")) fail(`de-slop: index.html prose contains an em dash (count ${(prose.match(/—/g) ?? []).length})`);
+const slopPhrases = [
+  /built to last/i, /questions,?\s*answered/i, /already running/i, /economy that matters/i,
+  /game[- ]chang/i, /elevate your/i, /unleash/i, /seamless/i, /next[- ]level/i, /take it to the next/i,
+  /not just .{0,30},? but /i, /where .{0,30} meets/i, /whether you.{0,40} or /i,
+];
+for (const re of slopPhrases) if (re.test(prose)) fail(`de-slop: slop phrase found in index.html: ${re}`);
+// No gradient text: headings and inline spans must be flat colour.
+if (/gradient-text/.test(html)) fail("de-slop: gradient-text returned");
+// The reveal contract: hidden-until-scrolled is only allowed with JS on.
+if (existsSync(path.join(root, "css/theme.css")) && !/html:not\(\.no-js\)\s+\.reveal/.test(read("css/theme.css"))) {
+  fail("de-slop: theme.css must gate .reveal on html:not(.no-js) so no-JS readers see everything");
+}
+// Behaviour hooks the redesign depends on.
+for (const hook of ["data-status", "data-status-pill", "data-copy", "data-edition", "data-address", "data-nav-toggle", "data-toast"]) {
+  if (!html.includes(hook)) fail(`index.html is missing the ${hook} hook`);
+}
+if (!/class=["'][^"']*address-plate/.test(html) || !/class=["'][^"']*server-card/.test(html)) fail("index.html is missing the hero address plate or server card");
+if (/<section[^>]*class=["'][^"']*hero/.test(html) && (html.match(/<h1\b/g) ?? []).length !== 1) fail("hero must hold the single h1");
 
 /* --------------------------------------------------------------- css/js */
 const css = ["css/theme.css", "css/sections.css"].filter((f) => existsSync(path.join(root, f)));

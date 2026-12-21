@@ -45,10 +45,11 @@
 /assets/fonts/*.woff2
   Content-Type: font/woff2
 
-# Optional hardening. Left disabled on purpose: the page relies on a small inline
-# theme script and on fetch() to https://api.mcsrvstat.us for live status, so a
-# policy must allow 'unsafe-inline' scripts and that connect-src. Enable only
-# after re-testing the live player count and the no-JS fallback.
+# Optional hardening. Left disabled on purpose: both pages rely on a small inline
+# script that removes the no-js class, and on fetch() to https://api.mcsrvstat.us
+# for live status, so a policy must allow 'unsafe-inline' scripts and that
+# connect-src. Enable only after re-testing the live status card and the no-JS
+# view.
 #
 # /*
 #   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.mcsrvstat.us; form-action 'none'; base-uri 'self'; frame-ancestors 'self'
