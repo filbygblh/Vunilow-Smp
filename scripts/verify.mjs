@@ -176,6 +176,35 @@ for (const hook of ["data-status", "data-status-pill", "data-copy", "data-editio
 if (!/class=["'][^"']*address-plate/.test(html) || !/class=["'][^"']*server-card/.test(html)) fail("index.html is missing the hero address plate or server card");
 if (/<section[^>]*class=["'][^"']*hero/.test(html) && (html.match(/<h1\b/g) ?? []).length !== 1) fail("hero must hold the single h1");
 
+/* ------------------------------------------------------- structured data */
+// The JSON-LD block is the one place search engines read facts from. It must
+// stay in step with what the page actually says: no invented ratings/counts,
+// no Discord invite, and FAQ answers byte-identical to the visible FAQ.
+const ldMatch = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html);
+if (!ldMatch) fail("index.html is missing its application/ld+json block");
+else {
+  let graph;
+  try { graph = JSON.parse(ldMatch[1])["@graph"]; } catch (e) { fail(`index.html JSON-LD does not parse: ${e.message}`); }
+  if (!Array.isArray(graph)) fail("JSON-LD has no @graph array");
+  else {
+    for (const type of ["Organization", "WebSite", "VideoGame", "WebPage", "FAQPage"]) {
+      if (!graph.some((n) => n["@type"] === type)) fail(`JSON-LD is missing the ${type} node`);
+    }
+    if (/discord\.(gg|com)/i.test(ldMatch[1])) fail("JSON-LD links a Discord invite");
+    if (/"(aggregateRating|numberOfPlayers|offers)"\s*:/.test(ldMatch[1])) fail("JSON-LD states a rating, player count or offer that the site cannot verify");
+    const faqNode = graph.find((n) => n["@type"] === "FAQPage");
+    const strip = (s) => s.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+    const faqStart = html.indexOf('id="faq"');
+    const faqHtml = faqStart === -1 ? "" : html.slice(faqStart, html.indexOf("</section>", faqStart));
+    const visible = [...faqHtml.matchAll(/<summary class="faq-q">([\s\S]*?)<\/summary>[\s\S]*?<div class="faq-a">([\s\S]*?)<\/div>/g)].map((m) => [strip(m[1]), strip(m[2])]);
+    const jsonFaq = (faqNode?.mainEntity ?? []).map((q) => [q.name, q.acceptedAnswer?.text]);
+    if (visible.length !== jsonFaq.length) fail(`JSON-LD FAQ has ${jsonFaq.length} items but the page shows ${visible.length}`);
+    else jsonFaq.forEach(([q, a], i) => {
+      if (q !== visible[i][0] || a !== visible[i][1]) fail(`JSON-LD FAQ item ${i + 1} differs from the visible FAQ answer`);
+    });
+  }
+}
+
 /* --------------------------------------------------------------- css/js */
 const css = ["css/theme.css", "css/sections.css"].filter((f) => existsSync(path.join(root, f)));
 for (const file of css) {

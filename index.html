@@ -30,6 +30,118 @@
 <link rel="stylesheet" href="css/theme.css">
 <link rel="stylesheet" href="css/sections.css">
 <script>document.documentElement.classList.remove('no-js');</script>
+<!-- Structured data: Organization + WebSite + VideoGame + WebPage + FAQPage (Vunilow SMP) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.vunilowsmp.net/#organization",
+      "name": "Vunilow SMP",
+      "alternateName": ["Vunilow", "VunilowSMP"],
+      "url": "https://www.vunilowsmp.net/",
+      "description": "Vunilow SMP is a Minecraft shop survival server for Java and Bedrock with player-run shops, optional proximity voice chat and custom events.",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://www.vunilowsmp.net/#logo",
+        "url": "https://www.vunilowsmp.net/assets/img/logo-192.webp",
+        "contentUrl": "https://www.vunilowsmp.net/assets/img/logo-192.webp",
+        "width": 192,
+        "height": 192,
+        "caption": "Vunilow SMP"
+      },
+      "image": { "@id": "https://www.vunilowsmp.net/#logo" },
+      "sameAs": [
+        "https://www.youtube.com/@VunilowSMP",
+        "https://www.twitch.tv/vunilowttv"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.vunilowsmp.net/#website",
+      "url": "https://www.vunilowsmp.net/",
+      "name": "Vunilow SMP",
+      "description": "Minecraft shop survival for Java and Bedrock. Season 1 is live at vunilowsmp.net.",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://www.vunilowsmp.net/#organization" }
+    },
+    {
+      "@type": "VideoGame",
+      "@id": "https://www.vunilowsmp.net/#game",
+      "name": "Vunilow SMP",
+      "url": "https://www.vunilowsmp.net/",
+      "description": "Vunilow SMP is a Minecraft shop survival server for Java and Bedrock. One shared Season 1 world with player-run chest shops, optional proximity voice via Simple Voice Chat, and hand-run events built around Lord Verity.",
+      "genre": ["Survival", "Sandbox", "Multiplayer"],
+      "gamePlatform": ["Windows", "macOS", "Linux", "Android", "iOS"],
+      "playMode": "Multiplayer",
+      "applicationCategory": "Game",
+      "operatingSystem": "Windows, macOS, Linux, Android, iOS",
+      "inLanguage": "en",
+      "image": "https://www.vunilowsmp.net/assets/img/og-cover.jpg",
+      "publisher": { "@id": "https://www.vunilowsmp.net/#organization" }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.vunilowsmp.net/#webpage",
+      "url": "https://www.vunilowsmp.net/",
+      "name": "Vunilow SMP · Shop Survival for Java and Bedrock",
+      "description": "Vunilow SMP is a Minecraft shop survival server for Java and Bedrock with player-run shops, optional proximity voice and custom events. Season 1 is live.",
+      "isPartOf": { "@id": "https://www.vunilowsmp.net/#website" },
+      "about": { "@id": "https://www.vunilowsmp.net/#game" },
+      "primaryImageOfPage": "https://www.vunilowsmp.net/assets/img/og-cover.jpg",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.vunilowsmp.net/#faq",
+      "isPartOf": { "@id": "https://www.vunilowsmp.net/#webpage" },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I need to install anything?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A normal Java or Bedrock client connects as it is. Simple Voice Chat is the only thing worth adding, and it is optional."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I play on Bedrock, console or mobile?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On Windows, Android, iOS and Fire tablets, yes: add vunilowsmp.net on port 25565. Consoles can only join featured servers, so Xbox, PlayStation and Switch cannot add a custom address. Java and Bedrock share the same world, so a phone and a desktop can build next to each other."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is voice chat required?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Proximity voice is a Java mod called Simple Voice Chat. With it installed you hear people near you. Without it you play the same world and use chat and signs like always."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I get the Discord link?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run /discord in game and the invite is printed to you in chat. It is deliberately not on this page, so the link is not scraped and the room stays readable."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the resource pack for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It gives Lord Verity his intended look during events. It changes nothing about gameplay and the server is fully playable without it."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body id="top">
 <a class="skip-link" href="#main">Skip to content</a>

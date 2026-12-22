@@ -106,6 +106,14 @@ actual shipped value.
 9. **Mobile nav** state is `.site-header.is-nav-open` (the class JS sets).
 10. **Scroll-spy** threshold is `header.offsetHeight + clamp(vh*0.2, 96px, 190px)`.
 
+## A note on `index.html` size
+
+`index.html` carries an inline `application/ld+json` block in `<head>` (Scout's
+SEO packet, §2): `Organization`, `WebSite`, `VideoGame`, `WebPage`, `FAQPage`.
+`verify.mjs` parses it and fails if it links a Discord invite, states a rating,
+player count or offer, or its FAQ answers differ from the visible FAQ text.
+When you edit a FAQ answer, update the JSON-LD copy in the same commit.
+
 ## Hooks `main.js` depends on
 
 `data-status`, `data-status-pill`, `data-status-state`, `data-status-players`,
@@ -130,7 +138,8 @@ Every CSS class used by HTML must exist in CSS and vice versa (`verify.mjs`).
 ## Budgets
 
 - `index.html` ≤ 70 KB · `js/main.js` ≤ 16 KB · fonts ≤ 200 KB ·
-  no remote requests of any kind (fonts are local woff2).
+  no remote requests at load (fonts are local woff2; the JSON-LD URLs are
+  metadata, not fetched).
 - `verify.mjs` and `browser-qa.mjs` must both pass before a push.
 
 ## Open spec amendments (pending)
