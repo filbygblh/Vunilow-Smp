@@ -1,0 +1,29 @@
+{
+  "name": "Vunilow SMP",
+  "short_name": "Vunilow",
+  "description": "Vunilow SMP is a Java and Bedrock shop survival Minecraft server with proximity voice chat, player shops and custom events.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#07060c",
+  "theme_color": "#07060c",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["games", "entertainment", "social"],
+  "icons": [
+    {
+      "src": "assets/img/favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

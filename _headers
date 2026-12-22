@@ -1,0 +1,54 @@
+# _headers - Vunilow SMP
+# Read by Netlify, Cloudflare Pages and similar "headers file" hosts.
+# GitHub Pages ignores this file; see README.md for the GitHub Pages setup.
+#
+# Order matters: later matching blocks win for any header they repeat, so the
+# catch-all block sets the defaults and the asset blocks override Cache-Control.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Content-stable assets - cache for a year.
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+  Access-Control-Allow-Origin: *
+
+/assets/img/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# The resource pack is a large download and changes on its own schedule.
+/assets/downloads/*
+  Cache-Control: public, max-age=604800
+
+# HTML and the deploy metadata should always be revalidated.
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/404.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/sitemap.xml
+  Cache-Control: public, max-age=3600
+
+/robots.txt
+  Cache-Control: public, max-age=3600
+
+# Explicit MIME types for the two files hosts most often get wrong.
+/site.webmanifest
+  Content-Type: application/manifest+json; charset=utf-8
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/fonts/*.woff2
+  Content-Type: font/woff2
+
+# Optional hardening. Left disabled on purpose: the page relies on a small inline
+# theme script and on fetch() to https://api.mcsrvstat.us for live status, so a
+# policy must allow 'unsafe-inline' scripts and that connect-src. Enable only
+# after re-testing the live player count and the no-JS fallback.
+#
+# /*
+#   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.mcsrvstat.us; form-action 'none'; base-uri 'self'; frame-ancestors 'self'

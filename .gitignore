@@ -1,0 +1,20 @@
+# QA artefacts and local noise — never part of the deployed site.
+qa/
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# OS / editor scratch
+.vscode/
+.idea/
+*.swp
+.opencode/
+
+# Keep the research originals out of the published build.
+research_assets/
+
+# Full-size source art and downloaded font masters — inputs for the scripts
+# in scripts/, never linked by the site.
+source_assets/

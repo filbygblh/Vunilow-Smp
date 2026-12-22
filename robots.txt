@@ -1,0 +1,11 @@
+# robots.txt - Vunilow SMP
+# https://www.vunilowsmp.net/
+#
+# Everything here is public marketing content, so every crawler is welcome.
+# The 404 page is intentionally absent from sitemap.xml (it carries a noindex meta).
+
+User-agent: *
+Allow: /
+
+# Sitemap index for the canonical host.
+Sitemap: https://www.vunilowsmp.net/sitemap.xml

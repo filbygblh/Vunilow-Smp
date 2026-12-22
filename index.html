@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Vunilow SMP — Minecraft Shop Survival, Java &amp; Bedrock</title>
+<meta name="description" content="Vunilow SMP is a Minecraft shop survival server for Java and Bedrock with proximity voice chat, player shops and custom events. Season 1 is live at vunilowsmp.net.">
+<meta name="theme-color" content="#07060c">
+<link rel="canonical" href="https://www.vunilowsmp.net/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vunilow SMP">
+<meta property="og:title" content="Vunilow SMP — Minecraft Shop Survival, Java &amp; Bedrock">
+<meta property="og:description" content="Survive the grind. Build an empire. A Minecraft shop survival server for Java and Bedrock with proximity voice chat.">
+<meta property="og:url" content="https://www.vunilowsmp.net/">
+<meta property="og:image" content="https://www.vunilowsmp.net/assets/img/og-cover.jpg">
+<meta property="og:image:width" content="2048">
+<meta property="og:image:height" content="1152">
+<meta property="og:image:alt" content="Vunilow SMP — Java and Bedrock shop survival">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vunilow SMP — Minecraft Shop Survival, Java &amp; Bedrock">
+<meta name="twitter:description" content="Minecraft shop survival with proximity voice chat. Java and Bedrock. Season 1 is live.">
+<meta name="twitter:image" content="https://www.vunilowsmp.net/assets/img/og-cover.jpg">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/img/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/sections.css">
+<script>document.documentElement.classList.remove('no-js');</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
+
+<svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 6.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3.1 2.8-5 5.5-5s4.9 1.9 5.5 5"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6"/><path d="M17.6 14.8c1.6.7 2.6 2.3 3 4.7"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.5 3L5 13.5h6L10.5 21 19 10.5h-6z"/></symbol>
+  <symbol id="i-voice" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="10.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.4 2.4 3.6 5.3 3.6 8.5S14.4 18.1 12 20.5c-2.4-2.4-3.6-5.3-3.6-8.5S9.6 5.9 12 3.5z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.8v5.4c0 4.4-2.8 8.1-7 9.8-4.2-1.7-7-5.4-7-9.8V5.8z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.5 16.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v10"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 19.5h15"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></symbol>
+  <symbol id="i-shop" viewBox="0 0 24 24"><path d="M4 9.5L5.6 4h12.8L20 9.5"/><path d="M4 9.5h16v10a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19.5z"/><path d="M9 13.5h6"/></symbol>
+  <symbol id="i-hammer" viewBox="0 0 24 24"><path d="M14 4l6 6-3 3-6-6z"/><path d="M11 7L4 14l3 3 7-7"/><path d="M4 20l3-3"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.5 9.5l5 2.5-5 2.5z"/></symbol>
+  <symbol id="i-twitch" viewBox="0 0 24 24"><path d="M5 3h13v10l-4 4h-3l-3 3H6v-3H3V6z"/><path d="M10 8v5"/><path d="M14.5 8v5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10.5" rx="2.5"/><path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"/></symbol>
+</svg>
+
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="Vunilow SMP — back to top">
+      <img class="brand-mark" src="assets/img/logo-192.webp" alt="" width="36" height="36" decoding="async">
+      <span class="brand-name">Vunilow</span>
+      <span class="brand-suffix">SMP</span>
+    </a>
+
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="#features">Features</a></li>
+        <li><a class="nav-link" href="#play">How to join</a></li>
+        <li><a class="nav-link" href="#rules">Rules</a></li>
+        <li><a class="nav-link" href="#watch">Watch</a></li>
+        <li><a class="nav-link" href="#faq">FAQ</a></li>
+      </ul>
+      <div class="nav-foot">
+        <p class="nav-foot-label">Java &amp; Bedrock address</p>
+        <button class="ip-row ip-row--compact" type="button" data-copy="vunilowsmp.net" data-copy-label="vunilowsmp.net">
+          <span class="ip-value">vunilowsmp.net</span>
+          <span class="ip-copy" aria-hidden="true"><svg class="icon"><use href="#i-copy"/></svg></span>
+          <span class="sr-only">Copy server address</span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="header-actions">
+      <a class="status-pill" href="#status" data-status-pill data-state="loading">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="status-text" data-status-text>Checking status</span>
+      </a>
+      <button class="btn btn-primary btn-sm header-cta" type="button" data-copy="vunilowsmp.net" data-copy-label="Copy IP">
+        <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+        <span>Copy IP</span>
+      </button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu" data-nav-toggle>
+        <svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="status" aria-labelledby="hero-title">
+    <div class="hero-bg" aria-hidden="true">
+      <span class="hero-glow hero-glow--a"></span>
+      <span class="hero-glow hero-glow--b"></span>
+      <div class="hero-grid-lines"></div>
+      <div class="hero-pixels">
+        <span class="pixel" style="--x:8%;--y:22%;--s:10px;--o:.35"></span>
+        <span class="pixel" style="--x:14%;--y:74%;--s:6px;--o:.5"></span>
+        <span class="pixel" style="--x:46%;--y:12%;--s:7px;--o:.3"></span>
+        <span class="pixel" style="--x:62%;--y:84%;--s:9px;--o:.28"></span>
+        <span class="pixel" style="--x:88%;--y:34%;--s:6px;--o:.45"></span>
+        <span class="pixel" style="--x:94%;--y:66%;--s:11px;--o:.22"></span>
+      </div>
+    </div>
+
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Season 1 is live<span class="eyebrow-sep" aria-hidden="true">/</span>Java &amp; Bedrock</p>
+        <h1 class="hero-title" id="hero-title">Survive the grind.<br><span class="gradient-text">Build an empire.</span></h1>
+        <p class="hero-sub">A Minecraft shop survival world built to last. Earn money, run your own shop, claim what you build — and talk to the people standing next to you. Java and Bedrock, no mods required.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" type="button" data-copy="vunilowsmp.net" data-copy-label="Copy server IP">
+            <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+            <span>Copy server IP</span>
+          </button>
+          <a class="btn btn-ghost btn-lg" href="#play">
+            <span>How to join</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+        <ul class="hero-meta">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg><span data-live-players-inline>Live player count</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-voice"/></svg>Proximity voice chat</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>No mods required</li>
+        </ul>
+      </div>
+
+      <aside class="hero-panel" aria-label="Live server status">
+        <div class="server-card" data-server-card data-state="loading">
+          <div class="server-card-top">
+            <div class="server-id">
+              <img class="server-icon" src="assets/img/logo-192.webp" alt="" width="44" height="44" decoding="async">
+              <div class="server-id-text">
+                <span class="server-name">Vunilow SMP</span>
+                <span class="server-tag">Shop survival · Season 1</span>
+              </div>
+            </div>
+            <span class="live-pill" data-live-pill aria-live="polite">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span data-live-state>Checking</span>
+            </span>
+          </div>
+
+          <div class="server-players">
+            <div class="players-main">
+              <span class="players-value" data-live-players>—</span>
+              <span class="players-sep" aria-hidden="true">/</span>
+              <span class="players-max" data-live-max>—</span>
+            </div>
+            <div class="players-label">players online</div>
+            <p class="players-note" data-live-note>Reading live status from the server…</p>
+          </div>
+
+          <ul class="ip-list">
+            <li class="ip-row">
+              <span class="ip-kind">Java</span>
+              <span class="ip-value">vunilowsmp.net</span>
+              <button class="ip-copy" type="button" data-copy="vunilowsmp.net" data-copy-label="Copy Java address" aria-label="Copy Java server address">
+                <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+              </button>
+            </li>
+            <li class="ip-row">
+              <span class="ip-kind">Bedrock</span>
+              <span class="ip-value">vunilowsmp.net<span class="ip-port">:25565</span></span>
+              <button class="ip-copy" type="button" data-copy="vunilowsmp.net:25565" data-copy-label="Copy Bedrock address" aria-label="Copy Bedrock server address">
+                <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+              </button>
+            </li>
+          </ul>
+
+          <dl class="server-facts">
+            <div class="fact">
+              <dt>Version</dt>
+              <dd data-live-version>Java + Bedrock</dd>
+            </div>
+            <div class="fact">
+              <dt>Voice</dt>
+              <dd>Proximity</dd>
+            </div>
+            <div class="fact">
+              <dt>Season</dt>
+              <dd>1 · Live</dd>
+            </div>
+          </dl>
+
+          <button class="server-refresh" type="button" data-refresh>
+            <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+            <span>Refresh status</span>
+          </button>
+          <p class="panel-note">Live status refreshes on load. Showing offline? Give it a minute and hit refresh.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="ticker-item">Shop survival</span><span class="ticker-sep">◆</span>
+      <span class="ticker-item">Java + Bedrock</span><span class="ticker-sep">◆</span>
+      <span class="ticker-item">Proximity voice</span><span class="ticker-sep">◆</span>
+      <span class="ticker-item">Season 1 live</span><span class="ticker-sep">◆</span>
+      <span class="ticker-item">No mods required</span><span class="ticker-sep">◆</span>
+      <span class="ticker-item">Lord Verity events</span><span class="ticker-sep">◆</span>
+      <span class="ticker-item">Shop survival</span><span class="ticker-sep">◆</span>
+      <span class="ticker-item">Java + Bedrock</span><span class="ticker-sep">◆</span>
+      <span class="ticker-item">Proximity voice</span><span class="ticker-sep">◆</span>
+      <span class="ticker-item">Season 1 live</span><span class="ticker-sep">◆</span>
+      <span class="ticker-item">No mods required</span><span class="ticker-sep">◆</span>
+      <span class="ticker-item">Lord Verity events</span><span class="ticker-sep">◆</span>
+    </div>
+  </div>
+
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow reveal">What you get</p>
+        <h2 class="section-title reveal" id="features-title" style="--i:1">A survival world with an <span class="gradient-text">economy that matters</span></h2>
+        <p class="section-lead reveal" style="--i:2">Everything here is built around one idea: the work you put in should be worth something. Trade with real players, keep what you build, and play with the people you actually want to play with.</p>
+      </div>
+
+      <div class="bento">
+        <article class="bento-card bento-card--feature reveal">
+          <div class="card-top">
+            <span class="card-icon" aria-hidden="true"><svg class="icon"><use href="#i-shop"/></svg></span>
+            <span class="card-tag">Core loop</span>
+          </div>
+          <h3 class="card-title">Shop survival</h3>
+          <p class="card-text">Gather, craft and sell. Stock your own shop chests, set your own prices and undercut the competition — the economy is run by players, not by a menu.</p>
+
+          <div class="shop-demo" aria-hidden="true">
+            <div class="shop-demo-head">
+              <span>Player shops</span>
+              <span class="shop-demo-live"><span class="status-dot"></span>Open</span>
+            </div>
+            <div class="shop-row">
+              <span class="shop-thumb"><img src="assets/img/tex-diamond.png" alt="" width="32" height="32" loading="lazy" decoding="async"></span>
+              <span class="shop-name">Diamond block<small>Sold by players</small></span>
+              <span class="shop-action">Buy</span>
+            </div>
+            <div class="shop-row">
+              <span class="shop-thumb"><img src="assets/img/tex-amethyst.png" alt="" width="32" height="32" loading="lazy" decoding="async"></span>
+              <span class="shop-name">Amethyst cluster<small>Sold by players</small></span>
+              <span class="shop-action">Buy</span>
+            </div>
+            <div class="shop-row">
+              <span class="shop-thumb"><img src="assets/img/tex-oak_planks.png" alt="" width="32" height="32" loading="lazy" decoding="async"></span>
+              <span class="shop-name">Building stock<small>Bulk orders</small></span>
+              <span class="shop-action shop-action--sell">Sell</span>
+            </div>
+            <div class="shop-foot"><span>Prices set by players</span><span>No auction fees</span></div>
+          </div>
+
+          <a class="card-link" href="#play">Start your first shop<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+
+        <article class="bento-card bento-card--crossplay reveal" style="--i:1">
+          <div class="card-top">
+            <span class="card-icon" aria-hidden="true"><svg class="icon"><use href="#i-globe"/></svg></span>
+            <span class="card-tag">Crossplay</span>
+          </div>
+          <h3 class="card-title">Java and Bedrock, one world</h3>
+          <p class="card-text">PC, console or phone — you all play together on the same map, with the same shops and the same people.</p>
+          <div class="platform-chips">
+            <span class="chip">Java</span>
+            <span class="chip">Windows</span>
+            <span class="chip">Console</span>
+            <span class="chip">Mobile</span>
+          </div>
+        </article>
+
+        <article class="bento-card bento-card--voice reveal" style="--i:2">
+          <div class="card-top">
+            <span class="card-icon" aria-hidden="true"><svg class="icon"><use href="#i-voice"/></svg></span>
+            <span class="card-tag">Voice</span>
+          </div>
+          <h3 class="card-title">Talk to who you're next to</h3>
+          <p class="card-text">Proximity voice chat, powered by Simple Voice Chat: loud up close, silent across the map. Optional — vanilla clients still play everything.</p>
+          <div class="voice-wave" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </article>
+
+        <article class="bento-card bento-card--events reveal" style="--i:3">
+          <div class="card-top">
+            <span class="card-icon" aria-hidden="true"><svg class="icon"><use href="#i-spark"/></svg></span>
+            <span class="card-tag">Events</span>
+          </div>
+          <h3 class="card-title">Season events, custom bosses</h3>
+          <p class="card-text">Server-written encounters like Lord Verity, with their own resource pack, sounds and drops.</p>
+          <div class="events-art" aria-hidden="true">
+            <img src="assets/img/pack-thumb.webp" alt="" width="96" height="96" loading="lazy" decoding="async">
+            <span class="event-badge">Lord Verity</span>
+          </div>
+        </article>
+
+        <article class="bento-card bento-card--builds reveal" style="--i:4">
+          <div class="card-top">
+            <span class="card-icon" aria-hidden="true"><svg class="icon"><use href="#i-hammer"/></svg></span>
+            <span class="card-tag">Persistence</span>
+          </div>
+          <h3 class="card-title">Keep what you build</h3>
+          <p class="card-text">Your base stays where you left it. This is one persistent survival world, not a rotating lobby you start over in every week.</p>
+        </article>
+
+        <article class="bento-card bento-card--fair reveal" style="--i:5">
+          <div class="card-top">
+            <span class="card-icon" aria-hidden="true"><svg class="icon"><use href="#i-shield"/></svg></span>
+            <span class="card-tag">Fair play</span>
+          </div>
+          <h3 class="card-title">Same rules for everyone</h3>
+          <p class="card-text">No hack clients, no auto-clickers, no duping. Run <code>/discord</code> in-game to join the community Discord, then report anything that breaks.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="play" aria-labelledby="play-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow reveal">How to join</p>
+          <h2 class="section-title reveal" id="play-title" style="--i:1">Two editions, <span class="gradient-text">one address</span></h2>
+        </div>
+        <p class="section-lead reveal" style="--i:2">Pick the edition you play on and follow the steps. The address is the same for both — Bedrock just needs the port.</p>
+      </div>
+
+      <div class="join-grid">
+        <article class="edition-card reveal">
+          <div class="edition-head">
+            <span class="edition-badge">Java</span>
+            <span class="edition-note">PC · Mac · Linux</span>
+          </div>
+          <h3 class="edition-name">Minecraft Java Edition</h3>
+          <ol class="steps">
+            <li class="step"><span class="step-num">1</span><span class="step-text">Open Minecraft and go to <strong>Multiplayer</strong>.</span></li>
+            <li class="step"><span class="step-num">2</span><span class="step-text">Choose <strong>Add Server</strong>.</span></li>
+            <li class="step"><span class="step-num">3</span><span class="step-text">Paste the address below and save.</span></li>
+            <li class="step"><span class="step-num">4</span><span class="step-text">Double-click the server and you're in.</span></li>
+          </ol>
+          <div class="ip-row ip-row--lg">
+            <span class="ip-kind">IP</span>
+            <span class="ip-value">vunilowsmp.net</span>
+            <button class="ip-copy" type="button" data-copy="vunilowsmp.net" data-copy-label="Copy Java address" aria-label="Copy Java server address">
+              <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+            </button>
+          </div>
+          <p class="join-help">Any current Java version works — the version the server runs is shown in the <a href="#status">status panel</a>.</p>
+        </article>
+
+        <article class="edition-card edition-card--bedrock reveal" style="--i:1">
+          <div class="edition-head">
+            <span class="edition-badge">Bedrock</span>
+            <span class="edition-note">Console · Mobile · Windows</span>
+          </div>
+          <h3 class="edition-name">Minecraft Bedrock Edition</h3>
+          <ol class="steps">
+            <li class="step"><span class="step-num">1</span><span class="step-text">Open Minecraft and go to <strong>Play</strong> → <strong>Servers</strong>.</span></li>
+            <li class="step"><span class="step-num">2</span><span class="step-text">Choose <strong>Add Server</strong>.</span></li>
+            <li class="step"><span class="step-num">3</span><span class="step-text">Enter the address and port <strong>25565</strong>.</span></li>
+            <li class="step"><span class="step-num">4</span><span class="step-text">Save and join the server.</span></li>
+          </ol>
+          <div class="ip-row ip-row--lg">
+            <span class="ip-kind">IP</span>
+            <span class="ip-value">vunilowsmp.net<span class="ip-port">:25565</span></span>
+            <button class="ip-copy" type="button" data-copy="vunilowsmp.net:25565" data-copy-label="Copy Bedrock address" aria-label="Copy Bedrock server address">
+              <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+            </button>
+          </div>
+          <p class="join-help">On console, external servers may need to be enabled in your console's network settings first.</p>
+        </article>
+      </div>
+
+      <p class="join-note reveal">New here? Read the <a href="#rules">rules</a> first — they're short, and staff enforce them. For help or reports, run <code>/discord</code> in-game.</p>
+    </div>
+  </section>
+  <section class="section pack-section" aria-labelledby="pack-title">
+    <div class="container">
+      <div class="pack-band reveal">
+        <div class="pack-art" aria-hidden="true">
+          <img src="assets/img/pack-thumb.webp" alt="" width="128" height="128" loading="lazy" decoding="async">
+        </div>
+        <div class="pack-copy">
+          <p class="eyebrow">Optional download</p>
+          <h2 class="pack-title" id="pack-title">The Lord Verity resource pack</h2>
+          <p class="pack-text">The custom sounds and art behind our server events. It's optional — everything still works without it — but the encounters sound a lot better with it installed.</p>
+          <p class="pack-meta">Java resource pack · 2.4 MB · Drop it in <code>resourcepacks</code></p>
+        </div>
+        <a class="btn btn-primary" href="assets/downloads/vunilow-verity-pack.zip" download>
+          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+          <span>Download pack</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="rules" aria-labelledby="rules-title">
+    <div class="container">
+      <div class="rules-layout">
+        <div class="rules-intro">
+          <p class="eyebrow reveal">Rules</p>
+          <h2 class="section-title reveal" id="rules-title" style="--i:1">Know the rules<br><span class="gradient-text">before you spawn</span></h2>
+          <p class="section-lead reveal" style="--i:2">These match the rule books in-game. Breaking them can get you muted or banned.</p>
+          <div class="rules-callout reveal" style="--i:3">
+            <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+            <p>Report bugs and cheaters on Discord — run <code>/discord</code> in-game to join.</p>
+          </div>
+          <p class="rules-fine reveal" style="--i:4">Not sure whether a mod is allowed? Ask staff before you use it. Staff decisions are final.</p>
+        </div>
+
+        <div class="rules-panel reveal" style="--i:2">
+          <div class="tabs" role="tablist" aria-label="Rule categories">
+            <button class="tab is-active" type="button" role="tab" id="tab-server" aria-selected="true" aria-controls="panel-server" tabindex="0">
+              Server rules <span class="tab-count">20</span>
+            </button>
+            <button class="tab" type="button" role="tab" id="tab-chat" aria-selected="false" aria-controls="panel-chat" tabindex="-1">
+              Chat rules <span class="tab-count">10</span>
+            </button>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-server" aria-labelledby="tab-server" tabindex="0">
+            <ol class="rule-list">
+              <li class="rule"><span class="rule-num">01</span><span class="rule-text">No hack clients</span></li>
+              <li class="rule"><span class="rule-num">02</span><span class="rule-text">No movement mods</span></li>
+              <li class="rule"><span class="rule-num">03</span><span class="rule-text">No inventory mods</span></li>
+              <li class="rule"><span class="rule-num">04</span><span class="rule-text">No minimap</span></li>
+              <li class="rule"><span class="rule-num">05</span><span class="rule-text">No freecam <span class="rule-note">Fair Play is allowed</span></span></li>
+              <li class="rule"><span class="rule-num">06</span><span class="rule-text">No auto place</span></li>
+              <li class="rule"><span class="rule-num">07</span><span class="rule-text">No easy place</span></li>
+              <li class="rule"><span class="rule-num">08</span><span class="rule-text">No macros or scripts</span></li>
+              <li class="rule"><span class="rule-num">09</span><span class="rule-text">No bug abusing</span></li>
+              <li class="rule"><span class="rule-num">10</span><span class="rule-text">No duping</span></li>
+              <li class="rule"><span class="rule-num">11</span><span class="rule-text">No real money trading</span></li>
+              <li class="rule"><span class="rule-num">12</span><span class="rule-text">No cross-server trading</span></li>
+              <li class="rule"><span class="rule-num">13</span><span class="rule-text">No use of seed</span></li>
+              <li class="rule"><span class="rule-num">14</span><span class="rule-text">No crafting modifications</span></li>
+              <li class="rule"><span class="rule-num">15</span><span class="rule-text">No external gambling</span></li>
+              <li class="rule"><span class="rule-num">16</span><span class="rule-text">Max. 20 AFK accounts per player</span></li>
+              <li class="rule"><span class="rule-num">17</span><span class="rule-text">No ban evasion</span></li>
+              <li class="rule"><span class="rule-num">18</span><span class="rule-text">VPNs are used at your own risk</span></li>
+              <li class="rule"><span class="rule-num">19</span><span class="rule-text">No refunds for hacked accounts <span class="rule-note">you are responsible for your own account</span></span></li>
+              <li class="rule"><span class="rule-num">20</span><span class="rule-text">Items dropped at spawn are at your own risk</span></li>
+            </ol>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-chat" aria-labelledby="tab-chat" tabindex="0" hidden>
+            <ol class="rule-list">
+              <li class="rule"><span class="rule-num">01</span><span class="rule-text">No spamming</span></li>
+              <li class="rule"><span class="rule-num">02</span><span class="rule-text">No harassment</span></li>
+              <li class="rule"><span class="rule-num">03</span><span class="rule-text">No advertising <span class="rule-note">unless it's about the server</span></span></li>
+              <li class="rule"><span class="rule-num">04</span><span class="rule-text">No discrimination or hate speech</span></li>
+              <li class="rule"><span class="rule-num">05</span><span class="rule-text">No death threats</span></li>
+              <li class="rule"><span class="rule-num">06</span><span class="rule-text">No doxing <span class="rule-note">private info</span></span></li>
+              <li class="rule"><span class="rule-num">07</span><span class="rule-text">No impersonation</span></li>
+              <li class="rule"><span class="rule-num">08</span><span class="rule-text">Do not lie to staff members</span></li>
+              <li class="rule"><span class="rule-num">09</span><span class="rule-text">No mute evading</span></li>
+              <li class="rule"><span class="rule-num">10</span><span class="rule-text">Report bugs and cheaters on Discord <span class="rule-note">run /discord in-game</span></span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="watch" aria-labelledby="watch-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow reveal">Watch</p>
+          <h2 class="section-title reveal" id="watch-title" style="--i:1">See the server <span class="gradient-text">before you join</span></h2>
+        </div>
+        <p class="section-lead reveal" style="--i:2">Clips, builds and event nights go up on both channels. Follow along and you'll know exactly what you're walking into.</p>
+      </div>
+
+      <div class="watch-grid">
+        <a class="watch-card watch-card--yt reveal" href="https://www.youtube.com/@VunilowSMP" target="_blank" rel="noopener">
+          <span class="watch-art" aria-hidden="true">
+            <svg class="icon"><use href="#i-youtube"/></svg>
+          </span>
+          <span class="watch-body">
+            <span class="watch-platform">YouTube</span>
+            <span class="watch-handle">@VunilowSMP</span>
+            <span class="watch-text">Long-form builds, season recaps and event highlights.</span>
+            <span class="watch-link">Open channel<svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></span>
+          </span>
+        </a>
+
+        <a class="watch-card watch-card--tw reveal" style="--i:1" href="https://www.twitch.tv/vunilowttv" target="_blank" rel="noopener">
+          <span class="watch-art" aria-hidden="true">
+            <svg class="icon"><use href="#i-twitch"/></svg>
+          </span>
+          <span class="watch-body">
+            <span class="watch-platform">Twitch</span>
+            <span class="watch-handle">vunilowttv</span>
+            <span class="watch-text">Live sessions on the server — drop in and say hello.</span>
+            <span class="watch-link">Open channel<svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="container faq-layout">
+      <div class="faq-intro">
+        <p class="eyebrow reveal">FAQ</p>
+        <h2 class="section-title reveal" id="faq-title" style="--i:1">Questions,<br>answered</h2>
+        <p class="section-lead reveal" style="--i:2">The questions that come up most often. Anything else, ask in-game — staff and regulars are quick to help.</p>
+        <a class="btn btn-ghost reveal" style="--i:3" href="#play">Join the server<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item reveal" open>
+          <summary class="faq-q"><span>What version do I need?</span><svg class="icon faq-icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <div class="faq-a"><p>Java players join on the version shown in the <a href="#status">status panel</a>. Bedrock players connect through the same address on port 25565.</p></div>
+        </details>
+        <details class="faq-item reveal" style="--i:1">
+          <summary class="faq-q"><span>Can I play from Bedrock?</span><svg class="icon faq-icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <div class="faq-a"><p>Yes. Add a server in Minecraft Bedrock with the address <strong>vunilowsmp.net</strong> and port <strong>25565</strong>, then join. Console players may need to allow external servers in their console's network settings.</p></div>
+        </details>
+        <details class="faq-item reveal" style="--i:2">
+          <summary class="faq-q"><span>Do I need mods?</span><svg class="icon faq-icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <div class="faq-a"><p>No — vanilla clients can join and play everything. If you want proximity voice chat, install the Simple Voice Chat mod for your Minecraft version.</p></div>
+        </details>
+        <details class="faq-item reveal" style="--i:3">
+          <summary class="faq-q"><span>How do I report a cheater or a bug?</span><svg class="icon faq-icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <div class="faq-a"><p>Run <code>/discord</code> in-game to join the Discord server, then report it to staff with as much detail as you can — clips and coordinates help a lot.</p></div>
+        </details>
+        <details class="faq-item reveal" style="--i:4">
+          <summary class="faq-q"><span>Is the resource pack required?</span><svg class="icon faq-icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <div class="faq-a"><p>No. The <a href="assets/downloads/vunilow-verity-pack.zip" download>Lord Verity pack</a> only adds custom event sounds and art. Install it if you want the full experience.</p></div>
+        </details>
+        <details class="faq-item reveal" style="--i:5">
+          <summary class="faq-q"><span>Can I bring friends?</span><svg class="icon faq-icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <div class="faq-a"><p>Yes. Send them the address, or use the copy button at the top of the page. Ask them to read the rules first — it saves everyone time.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section class="cta-section" aria-labelledby="cta-title">
+    <div class="container">
+      <div class="cta reveal">
+        <div class="cta-art" aria-hidden="true">
+          <img src="assets/img/amethyst-cube.webp" alt="" width="420" height="420" loading="lazy" decoding="async">
+        </div>
+        <span class="cta-glow" aria-hidden="true"></span>
+        <div class="cta-body">
+          <p class="eyebrow">Season 1</p>
+          <h2 class="cta-title" id="cta-title">The world is already running.</h2>
+          <p class="cta-text">Copy the address, open Minecraft, and start building something worth defending.</p>
+          <div class="cta-actions">
+            <button class="btn btn-primary btn-lg" type="button" data-copy="vunilowsmp.net" data-copy-label="Copy vunilowsmp.net">
+              <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+              <span>Copy vunilowsmp.net</span>
+            </button>
+            <a class="btn btn-ghost btn-lg" href="#play">Join instructions<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <p class="cta-note">Java and Bedrock · Port 25565 for Bedrock · No mods required</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="Vunilow SMP — back to top">
+          <img class="brand-mark" src="assets/img/logo-192.webp" alt="" width="36" height="36" loading="lazy" decoding="async">
+          <span class="brand-name">Vunilow</span>
+          <span class="brand-suffix">SMP</span>
+        </a>
+        <p class="footer-desc">A shop survival world for Java and Bedrock, with proximity voice chat and player-run shops. Season 1 is live.</p>
+        <button class="footer-ip" type="button" data-copy="vunilowsmp.net" data-copy-label="vunilowsmp.net">
+          <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+          <span>vunilowsmp.net</span>
+        </button>
+      </div>
+
+      <nav class="footer-col" aria-label="Server">
+        <h2 class="footer-title">Server</h2>
+        <ul class="footer-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#play">How to join</a></li>
+          <li><a href="#rules">Rules</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Community">
+        <h2 class="footer-title">Community</h2>
+        <ul class="footer-links">
+          <li><a href="https://www.youtube.com/@VunilowSMP" target="_blank" rel="noopener">YouTube<svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a></li>
+          <li><a href="https://www.twitch.tv/vunilowttv" target="_blank" rel="noopener">Twitch<svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a></li>
+          <li><a href="#watch">Watch</a></li>
+          <li><a href="#rules">Report a player</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h2 class="footer-title">Downloads</h2>
+        <ul class="footer-links">
+          <li><a href="assets/downloads/vunilow-verity-pack.zip" download>Resource pack<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a></li>
+          <li><a href="#play">Bedrock setup</a></li>
+        </ul>
+        <p class="footer-note">Discord is available in-game with <code>/discord</code>.</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-legal">© <span data-year>2026</span> Vunilow SMP. Not affiliated with Mojang Studios or Microsoft.</p>
+      <a class="to-top" href="#top">Back to top<svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" role="status" aria-live="polite" aria-atomic="true" data-toast></div>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
