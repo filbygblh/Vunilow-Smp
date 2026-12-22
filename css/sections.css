@@ -1,27 +1,55 @@
 /* ==========================================================================
    Vunilow SMP - css/sections.css
-   Owner: Forge. Page sections only: hero, world, join, rules, events,
-   watch, faq and the closing block. Tokens, reset, type, header, footer and
-   shared controls live in css/theme.css.
+   Owner: Forge. Page sections only: hero, address plate, server card, world,
+   join, events (Verity, pack, channels), rules, faq and the closing block.
+   Tokens, reset, type, header, footer and shared controls live in theme.css.
    ========================================================================== */
 
 /* ---------------------------------------------------------------- 1. Hero */
 .hero {
   position: relative;
-  padding-block: clamp(48px, 6.5vw, 88px) clamp(56px, 7.5vw, 104px);
+  isolation: isolate;
+  padding-block: clamp(32px, 4.5vw, 56px) clamp(56px, 7.5vw, 104px);
   scroll-margin-top: calc(var(--header-h) + 24px);
+}
+
+/* Art plane: a soft amethyst glow top-right, plus the real block texture
+   tiled at 48px and faded out before it reaches the copy. No fake shots. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto 0;
+  height: min(560px, 72vh);
+  z-index: -1;
+  background:
+    radial-gradient(58% 82% at 84% 8%, color-mix(in srgb, var(--violet) 24%, transparent), transparent 70%),
+    radial-gradient(44% 66% at 12% 0%, color-mix(in srgb, var(--amethyst) 12%, transparent), transparent 70%);
+  pointer-events: none;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("../assets/img/tex-amethyst.png") 0 0 / 48px 48px repeat;
+  image-rendering: pixelated;
+  opacity: 0.05;
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 72%);
+  mask-image: linear-gradient(to bottom, black 0%, transparent 72%);
+  pointer-events: none;
 }
 
 .hero-inner {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: clamp(32px, 5vw, 76px);
-  align-items: start;
+  align-items: baseline;
 }
 
 .hero-main {
   display: grid;
-  gap: 22px;
+  gap: 24px;
   min-width: 0;
 }
 
@@ -45,7 +73,7 @@
   display: inline-block;
   padding: 0.32em 0.44em;
   border: 1px solid var(--line-strong);
-  border-radius: calc(var(--radius, 14px) * 0.34);
+  border-radius: var(--r-xs);
   background: color-mix(in srgb, var(--surface) 65%, transparent);
   font-family: var(--font-mono);
   font-size: 12px;
@@ -53,20 +81,21 @@
   line-height: 1;
   letter-spacing: 0.14em;
   color: var(--lilac);
+  transform: translateY(0.06em);
 }
 
 .hero-dek {
   max-width: 54ch;
   margin: 0;
   font-size: 17px;
-  line-height: 1.65;
+  line-height: 1.6;
   color: var(--muted);
 }
 
 .hero-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 20px;
+  gap: 8px 24px;
   margin: 2px 0 0;
   padding: 0;
   list-style: none;
@@ -77,29 +106,31 @@
 
 .hero-meta li {
   display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
+  align-items: center;
+  gap: 8px;
 }
 
-.hero-meta .mono {
-  font-family: var(--font-mono);
-  font-size: 12px;
+.hero-meta .icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
   color: var(--lilac);
 }
 
 .hero-side {
   display: grid;
-  gap: 14px;
+  gap: 16px;
   align-content: start;
+  align-self: start;
   min-width: 0;
-  padding-top: 6px;
+  margin-top: 0.18em;
 }
 
 .hero-side-note {
   max-width: 46ch;
   margin: 0;
   font-size: 13px;
-  line-height: 1.55;
+  line-height: 1.5;
   color: var(--dim);
 }
 
@@ -107,13 +138,15 @@
 .address-plate {
   position: relative;
   display: grid;
-  gap: 14px;
+  gap: 16px;
   margin-top: 2px;
-  padding: clamp(16px, 2.2vw, 22px);
+  padding: clamp(16px, 2.2vw, 24px);
   border: 1px solid var(--line-strong);
-  border-radius: var(--radius, 14px);
+  border-radius: var(--radius);
   background: var(--surface);
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 5%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--text) 6%, transparent),
+    inset 0 -4px 0 color-mix(in srgb, var(--violet-deep) 72%, transparent);
 }
 
 /* The one use of --grad-brand on the page: a hairline marking the plate. */
@@ -124,7 +157,7 @@
   bottom: 18px;
   left: -1px;
   width: 2px;
-  border-radius: 2px;
+  border-radius: var(--r-xs);
   background: var(--grad-brand);
   pointer-events: none;
 }
@@ -133,18 +166,18 @@
   display: inline-flex;
   justify-self: start;
   gap: 2px;
-  padding: 3px;
+  padding: 4px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--r-full);
   background: var(--bg-elev);
 }
 
 .edition-btn {
   appearance: none;
   min-height: 32px;
-  padding: 8px 14px;
+  padding: 8px 16px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--r-full);
   background: transparent;
   font: inherit;
   font-size: 13px;
@@ -152,11 +185,11 @@
   line-height: 1;
   color: var(--muted);
   cursor: pointer;
-  transition: color 0.16s var(--ease), background-color 0.16s var(--ease);
+  transition: color 0.16s linear, background-color 0.16s linear;
 }
 
-.edition-btn:hover {
-  color: var(--text);
+.edition-btn:active {
+  transform: translateY(1px);
 }
 
 .edition-btn.is-active,
@@ -172,9 +205,9 @@
   align-items: center;
   gap: 8px 12px;
   min-width: 0;
-  padding: 10px 10px 10px 14px;
+  padding: 12px 12px 12px 16px;
   border: 1px solid var(--line);
-  border-radius: calc(var(--radius, 14px) * 0.7);
+  border-radius: var(--r-md);
   background: var(--bg);
 }
 
@@ -208,9 +241,9 @@
   gap: 6px;
   min-width: 84px;
   margin-left: auto;
-  padding: 7px 11px;
+  padding: 8px 12px;
   border: 1px solid var(--line-strong);
-  border-radius: calc(var(--radius, 14px) * 0.5);
+  border-radius: var(--r-sm);
   background: var(--surface-2);
   font: inherit;
   font-size: 13px;
@@ -218,55 +251,49 @@
   line-height: 1;
   color: var(--lilac);
   cursor: pointer;
-  transition: border-color 0.16s var(--ease), background-color 0.16s var(--ease), color 0.16s var(--ease);
+  transition: border-color 0.16s linear, background-color 0.16s linear, color 0.16s linear;
 }
 
-.copy-btn:hover {
-  border-color: color-mix(in srgb, var(--amethyst) 45%, transparent);
-  background: color-mix(in srgb, var(--violet) 16%, transparent);
-  color: #fff;
+.copy-btn:active {
+  transform: translateY(1px);
 }
 
 /* Copy confirmed: main.js adds .is-copied on .copy-btn for ~1.8s. */
-.copy-btn.is-copied,
-.copy-btn.is-copied:hover {
-  border-color: color-mix(in srgb, var(--green) 55%, transparent);
-  background: color-mix(in srgb, var(--green) 12%, transparent);
+.copy-btn.is-copied {
+  border-color: color-mix(in srgb, var(--green) 30%, transparent);
   color: var(--green);
 }
 
 .copy-btn .icon {
-  width: 13px;
-  height: 13px;
-}
-
-.copy-btn-text {
-  font-size: 13px;
+  width: 14px;
+  height: 14px;
 }
 
 .address-note {
-  max-width: 46ch;
   margin: 0;
   font-size: 13px;
   line-height: 1.5;
-  color: var(--muted);
+  color: var(--dim);
 }
 
-/* ----------------------------------------------------------- 3. Server card */
+/* ------------------------------------------------------------ 3. Server card */
 .server-card {
   display: grid;
-  padding: clamp(14px, 2vw, 18px);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius, 14px);
+  gap: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
   background: var(--surface);
-  box-shadow: var(--shadow-card, 0 20px 50px -30px #000);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--text) 6%, transparent),
+    var(--shadow-card);
 }
 
 .server-card-top {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding-bottom: 14px;
+  padding-bottom: 12px;
 }
 
 .server-icon {
@@ -274,7 +301,7 @@
   width: 56px;
   height: 56px;
   border: 1px solid var(--line-strong);
-  border-radius: calc(var(--radius, 14px) * 0.5);
+  border-radius: var(--r-sm);
   background: var(--bg-elev);
   object-fit: cover;
   image-rendering: pixelated;
@@ -295,9 +322,9 @@
 }
 
 .server-motd {
-  margin: 3px 0 0;
+  margin: 4px 0 0;
   font-size: 13px;
-  line-height: 1.4;
+  line-height: 1.5;
   color: var(--muted);
 }
 
@@ -324,6 +351,7 @@
   border-radius: 1px;
   background: var(--dim);
   opacity: 0.5;
+  transform-origin: bottom;
 }
 
 .server-ping i:nth-child(1) { height: 4px; }
@@ -352,6 +380,22 @@
   opacity: 0.4;
 }
 
+@keyframes ping-pop {
+  from { transform: scaleY(0.35); opacity: 0.2; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .server-card[data-state="online"] .server-ping i {
+    animation: ping-pop 0.42s var(--ease-out) both;
+  }
+
+  .server-card[data-state="online"] .server-ping i:nth-child(2) { animation-delay: 0.05s; }
+  .server-card[data-state="online"] .server-ping i:nth-child(3) { animation-delay: 0.10s; }
+  .server-card[data-state="online"] .server-ping i:nth-child(4) { animation-delay: 0.15s; }
+  .server-card[data-state="online"] .server-ping i:nth-child(5) { animation-delay: 0.20s; }
+}
+
 .server-players {
   display: flex;
   align-items: baseline;
@@ -362,6 +406,12 @@
   line-height: 1;
   color: var(--text);
   font-variant-numeric: tabular-nums;
+}
+
+.server-players [data-status-players] {
+  display: inline-block;
+  min-width: 3ch;
+  text-align: right;
 }
 
 .server-players .mono {
@@ -380,7 +430,7 @@
 
 .server-card-foot {
   display: grid;
-  gap: 3px;
+  gap: 4px;
   padding-top: 12px;
 }
 
@@ -388,14 +438,14 @@
   margin: 0;
   font-family: var(--font-mono);
   font-size: 12px;
-  line-height: 1.4;
+  line-height: 1.5;
   color: var(--dim);
 }
 
 .server-state {
   margin: 0;
   font-size: 13px;
-  line-height: 1.45;
+  line-height: 1.5;
   color: var(--muted);
 }
 
@@ -412,46 +462,56 @@
   align-items: start;
 }
 
-.world-grid .prose {
+.world-copy {
   display: grid;
   gap: 16px;
   min-width: 0;
 }
 
-.world-grid .prose > p {
-  max-width: 68ch;
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.65;
-  color: var(--muted);
+.write-up {
+  margin-top: 4px;
+}
+
+/* A hard chapter break before the two long-form sections. */
+#world,
+#rules {
+  padding-top: var(--section-y-loud);
+}
+
+#world {
+  border-top: 1px solid var(--line);
+}
+
+#rules {
+  border-top: 1px solid var(--line-strong);
 }
 
 .ledger {
   margin: 0;
-  padding: 0;
   border-top: 1px solid var(--line);
 }
 
 .ledger-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  display: flex;
   align-items: baseline;
+  justify-content: space-between;
   gap: 16px;
-  padding-block: 10px;
+  padding-block: 12px;
   border-bottom: 1px solid var(--line);
 }
 
 .ledger-key {
-  margin: 0;
+  flex: none;
   font-size: 13px;
-  line-height: 1.45;
-  color: var(--dim);
+  line-height: 1.5;
+  color: var(--muted);
 }
 
 .ledger-val {
   margin: 0;
   font-size: 15px;
-  line-height: 1.45;
+  font-weight: 600;
+  line-height: 1.4;
   text-align: right;
   color: var(--text);
   overflow-wrap: anywhere;
@@ -466,14 +526,14 @@
 
 .voice-note {
   margin-top: 4px;
-  padding: 16px 18px;
+  padding: 16px;
   border-left: 2px solid color-mix(in srgb, var(--amethyst) 60%, transparent);
-  border-radius: 0 calc(var(--radius, 14px) * 0.6) calc(var(--radius, 14px) * 0.6) 0;
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
   background: color-mix(in srgb, var(--surface) 70%, transparent);
 }
 
 .voice-note-title {
-  margin: 0 0 6px;
+  margin: 0 0 8px;
   font-size: 15px;
   font-weight: 600;
   line-height: 1.35;
@@ -538,23 +598,24 @@
 /* The mono chip itself (font, border, background, colour) is defined in
    theme.css. This only tunes it inside section copy. */
 .cmd {
-  line-height: 1.4;
+  line-height: 1.5;
   vertical-align: baseline;
 }
 
 .editions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: 16px;
   margin-top: clamp(24px, 3.5vw, 40px);
 }
 
 .edition {
   display: grid;
-  gap: 5px;
-  padding: 16px 18px;
+  gap: 4px;
+  align-content: start;
+  padding: 16px;
   border: 1px solid var(--line);
-  border-radius: var(--radius, 14px);
+  border-radius: var(--radius);
   background: color-mix(in srgb, var(--surface) 55%, transparent);
 }
 
@@ -562,7 +623,7 @@
   margin: 0;
   font-size: 13px;
   font-weight: 500;
-  line-height: 1.4;
+  line-height: 1.5;
   color: var(--muted);
 }
 
@@ -583,11 +644,171 @@
 .edition-hint {
   margin: 0;
   font-size: 13px;
-  line-height: 1.45;
+  line-height: 1.5;
   color: var(--dim);
 }
 
-/* ---------------------------------------------------------------- 6. Rules */
+.edition .copy-btn {
+  justify-self: start;
+  margin: 12px 0 0;
+}
+
+/* ---------------------------------------------------------------- 6. Events */
+.verity {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: start;
+}
+
+.verity-copy {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.verity-copy p {
+  max-width: 64ch;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.pack-card {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--text) 6%, transparent),
+    var(--shadow-card);
+}
+
+.pack-thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--bg-elev);
+  object-fit: cover;
+}
+
+.pack-meta {
+  display: grid;
+  gap: 4px;
+}
+
+.pack-name {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.pack-size {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--dim);
+}
+
+.pack-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.pack-btn {
+  width: 100%;
+}
+
+/* Channels: merged into #events as the "still moving" proof. */
+.channels {
+  margin-top: clamp(40px, 6vw, 72px);
+  padding-top: clamp(24px, 3vw, 32px);
+  border-top: 1px solid var(--line);
+}
+
+.channels-head {
+  display: grid;
+  gap: 8px;
+  max-width: 62ch;
+  margin-bottom: 16px;
+}
+
+.channels-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.channels-lead {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.watch {
+  border-top: 1px solid var(--line);
+}
+
+.watch-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 4px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  transition: color 0.16s linear, border-color 0.16s linear;
+}
+
+.watch-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+}
+
+.watch-name {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.watch-handle {
+  min-width: 0;
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--dim);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.watch-go {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  color: var(--dim);
+  transform: rotate(45deg);
+}
+
+/* -------------------------------------------------------- 7. Rules (tabbed) */
 .rules-count {
   align-self: end;
   margin: 0;
@@ -597,10 +818,6 @@
   letter-spacing: -0.01em;
   color: var(--dim);
   font-variant-numeric: tabular-nums;
-}
-
-.rules {
-  border-top: 1px solid var(--line-strong);
 }
 
 .tabs {
@@ -615,7 +832,7 @@
   align-items: center;
   gap: 8px;
   margin-bottom: -1px;
-  padding: 11px 14px;
+  padding: 12px 16px;
   border: 0;
   border-bottom: 2px solid transparent;
   background: transparent;
@@ -625,10 +842,10 @@
   line-height: 1;
   color: var(--muted);
   cursor: pointer;
-  transition: color 0.16s var(--ease), border-color 0.16s var(--ease);
+  transition: color 0.16s linear, border-color 0.16s linear;
 }
 
-.tab:hover {
+.tab:active {
   color: var(--text);
 }
 
@@ -671,7 +888,7 @@
   grid-template-columns: 2.4em minmax(0, 1fr);
   align-items: baseline;
   gap: 8px;
-  padding-block: 9px;
+  padding-block: 12px;
   border-bottom: 1px solid var(--line);
   break-inside: avoid;
 }
@@ -694,140 +911,11 @@
   display: block;
   margin-top: 2px;
   font-size: 13px;
-  line-height: 1.4;
-  color: var(--dim);
-}
-
-/* ------------------------------------------------------ 7. Verity and pack */
-.verity {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: clamp(28px, 5vw, 64px);
-  align-items: start;
-}
-
-.verity-copy {
-  display: grid;
-  gap: 14px;
-  min-width: 0;
-}
-
-.verity-copy p {
-  max-width: 64ch;
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.65;
-  color: var(--muted);
-}
-
-.pack-card {
-  display: grid;
-  gap: 14px;
-  padding: 14px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius, 14px);
-  background: var(--surface);
-  box-shadow: var(--shadow-card, 0 20px 50px -30px #000);
-}
-
-.pack-thumb {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  border: 1px solid var(--line);
-  border-radius: calc(var(--radius, 14px) * 0.6);
-  background: var(--bg-elev);
-  object-fit: cover;
-}
-
-.pack-meta {
-  display: grid;
-  gap: 4px;
-}
-
-.pack-name {
-  margin: 0;
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 1.25;
-  color: var(--text);
-}
-
-.pack-size {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 1.4;
-  color: var(--dim);
-}
-
-.pack-note {
-  margin: 0;
-  font-size: 13px;
   line-height: 1.5;
-  color: var(--muted);
-}
-
-.pack-btn {
-  width: 100%;
-}
-
-/* ---------------------------------------------------------------- 8. Watch */
-.watch {
-  border-top: 1px solid var(--line);
-}
-
-.watch-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  padding: 15px 2px;
-  border-bottom: 1px solid var(--line);
-  color: var(--text);
-  transition: color 0.16s var(--ease);
-}
-
-.watch-row:hover .watch-name,
-.watch-row:hover .watch-go {
-  color: var(--lilac);
-}
-
-.watch-icon {
-  flex: none;
-  width: 16px;
-  height: 16px;
-  color: var(--muted);
-}
-
-.watch-name {
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-}
-
-.watch-handle {
-  min-width: 0;
-  margin-left: auto;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 1.4;
   color: var(--dim);
-  text-align: right;
-  overflow-wrap: anywhere;
 }
 
-.watch-go {
-  flex: none;
-  width: 12px;
-  height: 12px;
-  color: var(--dim);
-  transform: rotate(45deg);
-}
-
-/* ------------------------------------------------------------------ 9. FAQ */
+/* ------------------------------------------------------------------ 8. FAQ */
 .faq-wrap {
   max-width: 860px;
 }
@@ -866,7 +954,7 @@
   border-right: 1.5px solid var(--dim);
   border-bottom: 1.5px solid var(--dim);
   transform: rotate(45deg);
-  transition: transform 0.2s var(--ease);
+  transition: transform 0.2s var(--ease-out);
 }
 
 .faq-item[open] .faq-q::after {
@@ -881,13 +969,13 @@
   max-width: 70ch;
   margin: 0;
   font-size: 15px;
-  line-height: 1.65;
+  line-height: 1.6;
   color: var(--muted);
 }
 
-/* --------------------------------------------------------------- 10. Closing */
+/* --------------------------------------------------------------- 9. Closing */
 .closing {
-  padding-block: clamp(56px, 8vw, 104px);
+  padding-block: var(--section-y);
   background: var(--bg);
 }
 
@@ -923,7 +1011,7 @@
 .closing-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
   margin-top: 4px;
 }
 
@@ -931,8 +1019,39 @@
   max-width: 64ch;
   margin: 0;
   font-size: 13px;
-  line-height: 1.55;
+  line-height: 1.5;
   color: var(--dim);
+}
+
+/* ---------------------------------------------------- 10. Hover (fine only) */
+@media (hover: hover) and (pointer: fine) {
+  .edition-btn:hover {
+    color: var(--text);
+  }
+
+  .copy-btn:hover {
+    border-color: color-mix(in srgb, var(--amethyst) 45%, transparent);
+    background: color-mix(in srgb, var(--violet) 16%, transparent);
+    color: #fff;
+  }
+
+  .copy-btn.is-copied:hover {
+    border-color: color-mix(in srgb, var(--green) 30%, transparent);
+    color: var(--green);
+  }
+
+  .tab:hover {
+    color: var(--text);
+  }
+
+  .watch-row:hover {
+    border-bottom-color: var(--line-strong);
+  }
+
+  .watch-row:hover .watch-name,
+  .watch-row:hover .watch-go {
+    color: var(--lilac);
+  }
 }
 
 /* ------------------------------------------------------------ 11. Focus */
@@ -959,7 +1078,7 @@
 
   .hero-side {
     max-width: 560px;
-    padding-top: 0;
+    margin-top: 0;
   }
 }
 
@@ -980,7 +1099,7 @@
   #rules .section-head--split {
     flex-direction: column;
     align-items: flex-start;
-    gap: 10px;
+    gap: 12px;
   }
 
   .rules-count {
@@ -999,7 +1118,7 @@
 
 @media (max-width: 560px) {
   .hero {
-    padding-block: 36px 56px;
+    padding-block: 24px 56px;
   }
 
   .hero-title {
@@ -1012,7 +1131,7 @@
   }
 
   .address-field {
-    padding: 10px 12px;
+    padding: 12px;
   }
 
   .copy-btn {
@@ -1020,8 +1139,12 @@
     margin-left: 0;
   }
 
+  .edition .copy-btn {
+    width: auto;
+  }
+
   .server-card-top {
-    gap: 10px;
+    gap: 12px;
   }
 
   .server-icon {
@@ -1035,6 +1158,12 @@
   }
 
   .closing-actions .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .edition .copy-btn {
     width: 100%;
   }
 }

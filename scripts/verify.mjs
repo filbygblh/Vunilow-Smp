@@ -194,12 +194,118 @@ for (const file of css) {
 const theme = css.includes("css/theme.css") ? read("css/theme.css") : "";
 const tokens = [
   "--bg", "--bg-elev", "--surface", "--surface-2", "--line", "--line-strong", "--text", "--muted",
-  "--dim", "--violet", "--violet-deep", "--amethyst", "--lilac", "--green", "--red",
-  "--grad-brand", "--radius", "--shadow-card", "--shadow-glow",
+  "--dim", "--violet", "--violet-hover", "--violet-press", "--violet-deep", "--amethyst", "--lilac",
+  "--green", "--red", "--amber", "--grad-brand", "--r-xs", "--r-sm", "--r-md", "--r-full",
+  "--radius", "--shadow-card", "--shadow-glow",
   "--font-display", "--font-body", "--font-mono", "--container", "--gutter", "--section-y",
-  "--header-h", "--ease",
+  "--section-y-loud", "--header-h", "--ease-out", "--ease-in",
 ];
 for (const t of tokens) if (!new RegExp(`${t}\\s*:`).test(theme)) fail(`theme.css does not define ${t}`);
+
+/* ---------------------------------------------- design-system gates (v4) */
+// These keep the v4 polish from drifting back into one-off styling.
+const stripComments = (text) => text.replace(/\/\*[\s\S]*?\*\//g, "");
+const lineOf = (text, index) => text.slice(0, index).split("\n").length;
+const stripBlocks = (text, opener) => {
+  let out = "";
+  let i = 0;
+  for (;;) {
+    const start = text.indexOf(opener, i);
+    if (start === -1) return out + text.slice(i);
+    const brace = text.indexOf("{", start + opener.length - 1);
+    if (brace === -1) return out + text.slice(i);
+    out += text.slice(i, start);
+    let depth = 0;
+    let end = brace;
+    for (; end < text.length; end++) {
+      if (text[end] === "{") depth += 1;
+      else if (text[end] === "}") { depth -= 1; if (depth === 0) break; }
+    }
+    i = end + 1;
+  }
+};
+const cssFiles = css.filter((f) => existsSync(path.join(root, f))).map((f) => [f, read(f)]);
+const bareCss = new Map(cssFiles.map(([file, text]) => [file, stripComments(text)]));
+const bareAll = [...bareCss.values()].join("\n");
+
+// 1. Every radius is a token (plus the pill 50% and the 1px ping hairline).
+for (const [file, text] of bareCss) {
+  for (const m of text.matchAll(/border-radius\s*:\s*([^;}]+)/g)) {
+    const value = m[1].trim();
+    if (/var\(--r-|var\(--radius\)/.test(value)) continue;
+    if (["0", "50%", "1px"].includes(value)) continue;
+    fail(`radius check: ${file}:${lineOf(text, m.index)} has a one-off border-radius "${value}"`);
+  }
+}
+
+// 2. Hover rules only exist inside one hover-capable media block.
+for (const [file, text] of bareCss) {
+  const rest = stripBlocks(text, "@media (hover: hover) and (pointer: fine)");
+  const hover = /:hover\b/.exec(rest);
+  if (hover) fail(`hover gate: ${file}:${lineOf(rest, hover.index)} uses :hover outside @media (hover: hover) and (pointer: fine)`);
+}
+if (!/@media \(hover: hover\) and \(pointer: fine\)/.test(bareAll)) fail("hover gate: no hover-capable media block in CSS");
+
+// 3. Press feedback: at least three :active rules across the system.
+const activeRules = [...bareAll.matchAll(/:active\b/g)].length;
+if (activeRules < 3) fail(`press states: only ${activeRules} :active rules (want 3+)`);
+
+// 4. Dim text must stay readable on cards (WCAG AA 4.5:1).
+const rootBlock = (/:root\s*\{([\s\S]*?)\}/.exec(theme) ?? [, ""])[1];
+const hexOf = (name) => {
+  const m = new RegExp(`${name}\\s*:\\s*(#[0-9a-fA-F]{6})\\b`).exec(rootBlock);
+  return m ? m[1] : null;
+};
+const lum = (hex) => {
+  const n = parseInt(hex.slice(1), 16);
+  const ch = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => {
+    const s = v / 255;
+    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
+};
+const contrast = (a, b) => {
+  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+};
+for (const [fg, bg] of [["--dim", "--surface-2"], ["--dim", "--surface"], ["--muted", "--surface-2"]]) {
+  const f = hexOf(fg);
+  const b = hexOf(bg);
+  if (!f || !b) { fail(`contrast: could not read ${fg} or ${bg} from :root`); continue; }
+  const ratio = contrast(f, b);
+  if (ratio < 4.5) fail(`contrast: ${fg} ${f} on ${bg} ${b} is ${ratio.toFixed(2)}:1 (need 4.5:1)`);
+}
+
+// 5. Motion budget: one reveal, short transitions, no "transition: all".
+for (const [file, text] of bareCss) {
+  if (/transition(?:-property)?\s*:\s*all\b/.test(text)) fail(`motion: ${file} uses transition: all`);
+  for (const m of text.matchAll(/\b(transition|animation)\s*:\s*([^;}]+)/g)) {
+    const [, prop, value] = m;
+    const open = text.lastIndexOf("{", m.index);
+    const sel = text.slice(Math.max(text.lastIndexOf("}", open), text.lastIndexOf(";", open), 0) + 1, open).trim();
+    if (/\ball\b/.test(value) && prop === "transition") fail(`motion: ${file}:${lineOf(text, m.index)} uses "${m[0].trim()}"`);
+    for (const d of value.matchAll(/(\d*\.?\d+)(ms|s)\b/g)) {
+      const ms = d[2] === "s" ? parseFloat(d[1]) * 1000 : parseFloat(d[1]);
+      if (prop === "transition") {
+        const reveal = sel.includes(".reveal") && ms <= 420;
+        if (ms > 300 && !reveal) fail(`motion: ${file}:${lineOf(text, m.index)} transition ${ms}ms is over the 300ms budget`);
+      } else {
+        const slowLoop = value.includes("status-pulse");
+        if (ms > 500 && !slowLoop) fail(`motion: ${file}:${lineOf(text, m.index)} animation ${ms}ms is over the 500ms budget`);
+      }
+    }
+  }
+}
+
+// 6. Colour lives in :root (or is plain white for contrast on accent fills).
+for (const [file, text] of bareCss) {
+  const rest = stripBlocks(text, ":root");
+  for (const m of rest.matchAll(/#[0-9a-fA-F]{3,8}\b/g)) {
+    const value = m[0].toLowerCase();
+    if (value === "#fff" || value === "#ffffff") continue;
+    fail(`colour: ${file}:${lineOf(rest, m.index)} uses ${m[0]} outside :root`);
+  }
+}
 
 const js = existsSync(path.join(root, "js/main.js")) ? read("js/main.js") : "";
 if (size("js/main.js") > 16 * 1024) fail(`js/main.js is ${kb(size("js/main.js"))} (budget 16 KB)`);
