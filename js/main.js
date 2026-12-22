@@ -319,7 +319,8 @@
   var activeLink = null;
 
   function spyScroll() {
-    var offset = (header ? header.offsetHeight : 64) + 40;
+    var vh = window.innerHeight || 800;
+    var offset = (header ? header.offsetHeight : 64) + Math.max(96, Math.min(vh * 0.2, 190));
     var current = null;
     spy.forEach(function (item) {
       if (item.section.getBoundingClientRect().top <= offset) current = item;
